@@ -39,3 +39,7 @@ export PIO_Fortran_INCLUDE_DIR=${PIO_Fortran_PATH}/include
 module use -a /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.9.2/envs/ue-gcc-12.2.0/install/modulefiles/cray-mpich/8.1.27-swca2sj/gcc/12.2.0/
 module load fms/2024.02
 module li
+
+# BLAS for stochastic_physics
+export BLAS_DIR=/glade/u/apps/derecho/23.09/spack/opt/spack/openblas/0.3.23/gcc/12.2.0/ueua/lib
+export BLAS_LIBS=openblas

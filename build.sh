@@ -84,8 +84,15 @@ if [ -n "${BUILD_TYPE_FLAG}" ]; then
 fi
 echo "    fort_module: mom_cap_mod" >> esmxBuild.yaml
 echo "    libraries: mom6" >> esmxBuild.yaml
-echo "    link_paths: $FMS_ROOT" >> esmxBuild.yaml
-echo "    link_libraries: fms_r8 cdeps_share" >> esmxBuild.yaml
+# stochastic_physics' spectral transforms need dgemm. BLAS_DIR/BLAS_LIBS
+# come from the platform env file; they must be on the component link
+# line because ESMX links libmom6.a by name.
+if [ -z "${BLAS_DIR:-}" ] || [ -z "${BLAS_LIBS:-}" ]; then
+  echo "ERROR: BLAS_DIR/BLAS_LIBS not set -- add them to envs/${PLATFORM}_env_gnu.sh"
+  exit 1
+fi
+echo "    link_paths: $FMS_ROOT ${BLAS_DIR}" >> esmxBuild.yaml
+echo "    link_libraries: fms_r8 cdeps_share ${BLAS_LIBS}" >> esmxBuild.yaml
 echo "  cmeps:" >> esmxBuild.yaml
 echo "    source_dir: src/CMEPS" >> esmxBuild.yaml
 echo "    build_type: cmake.external" >> esmxBuild.yaml

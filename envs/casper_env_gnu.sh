@@ -70,3 +70,7 @@ export ESMF_ROOT="$(dirname "$(dirname "$(command -v ESMF_Regrid)")")"
 
 # fms_ROOT and CONDUIT_ROOT come from the fms/conduit modules loaded above.
 module li
+
+# BLAS for stochastic_physics
+export BLAS_DIR=/glade/u/apps/casper/default/spack/opt/spack/openblas/0.3.30/gcc/14.3.0/cmlt/lib
+export BLAS_LIBS=openblas

@@ -34,3 +34,7 @@ export PIO_C_LIBRARY=${PIO_C_PATH}/lib
 export PIO_C_INCLUDE_DIR=${PIO_C_PATH}/include
 export PIO_Fortran_LIBRARY=${PIO_Fortran_PATH}/lib
 export PIO_Fortran_INCLUDE_DIR=${PIO_Fortran_PATH}/include
+
+# BLAS for stochastic_physics (NVPL, from the nvpl module above)
+export BLAS_DIR=${TACC_NVPL_LIB}
+export BLAS_LIBS="nvpl_blas_lp64_seq nvpl_blas_core"
