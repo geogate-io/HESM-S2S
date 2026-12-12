@@ -18,3 +18,7 @@
 	path = src/CICE_interface/CICE
 	url = https://github.com/geogate-io/CICE.git
 	branch = feature/s2s
+[submodule "src/stochastic_physics"]
+	path = src/stochastic_physics
+	url = https://github.com/NOAA-PSL/stochastic_physics
+	branch = master

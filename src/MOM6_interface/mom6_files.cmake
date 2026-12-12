@@ -326,9 +326,6 @@ list(APPEND mom6_src_files
   MOM6/config_src/external/database_comms/MOM_database_comms.F90
   MOM6/config_src/external/database_comms/database_client_interface.F90
 
-  MOM6/config_src/external/stochastic_physics/get_stochy_pattern.F90
-  MOM6/config_src/external/stochastic_physics/stochastic_physics.F90
-  MOM6/config_src/external/stochastic_physics/stochy_data_mod.F90
 
   MOM6/config_src/infra/FMS2/MOM_coms_infra.F90
   MOM6/config_src/infra/FMS2/MOM_constants.F90
